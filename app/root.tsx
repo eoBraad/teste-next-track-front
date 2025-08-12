@@ -9,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import { TarefaProvider } from "./contexts/tarefaContext";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -32,10 +33,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Meta />
         <Links />
       </head>
-      <body>
-        {children}
-        <ScrollRestoration />
-        <Scripts />
+      <body className="dark:bg-gray-900 dark:text-gray-100 bg-white text-gray-900">
+        <TarefaProvider>
+          {children}
+          <ScrollRestoration />
+          <Scripts />
+        </TarefaProvider>
       </body>
     </html>
   );
